@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://boxe0p6vhfxlb"]
+
+[ext_resource type="Script" uid="uid://biay0nvbdkwa8" path="res://audiostream.gd" id="1_ia1lp"]
+[ext_resource type="Script" uid="uid://baugoc6pftuhs" path="res://button.gd" id="1_uhqqe"]
+
+[sub_resource type="AudioStream" id="AudioStream_ia1lp"]
+script = ExtResource("1_ia1lp")
+metadata/_custom_type_script = "uid://biay0nvbdkwa8"
+
+[node name="Node2D" type="Node2D" unique_id=1222438549]
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1038578729]
+unique_name_in_owner = true
+stream = SubResource("AudioStream_ia1lp")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=913375180]
+follow_viewport_enabled = true
+
+[node name="Button" type="Button" parent="CanvasLayer" unique_id=40436907]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.5
+offset_top = -15.5
+offset_right = 20.5
+offset_bottom = 15.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+text = "Play"
+script = ExtResource("1_uhqqe")
+
+[connection signal="pressed" from="CanvasLayer/Button" to="CanvasLayer/Button" method="_on_pressed"]
